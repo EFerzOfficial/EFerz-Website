@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.8
+ * @version 1.6.12
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.8');
+define('EFERZ_THEME_VERSION', '1.6.12');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -27,7 +27,11 @@ function eferz_send_security_headers() {
         header('X-Frame-Options: SAMEORIGIN');
         header('X-XSS-Protection: 1; mode=block');
         header('Referrer-Policy: strict-origin-when-cross-origin', true);
-        header("Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com https://www.youtube.com https://www.google.com https://pay.google.com https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://checkout.stripe.com https://js.stripe.com https://hooks.stripe.com; upgrade-insecure-requests;");
+        $is_spa = function_exists('eferz_is_spa_request') && eferz_is_spa_request();
+        $script_src = $is_spa
+            ? "script-src 'self' 'unsafe-inline' https: blob:;"
+            : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:;";
+        header("Content-Security-Policy: default-src 'self' https: data: blob:; " . $script_src . " style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com https://www.youtube.com https://www.google.com https://pay.google.com https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://checkout.stripe.com https://js.stripe.com https://hooks.stripe.com; upgrade-insecure-requests;");
         header('Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(self "https://js.stripe.com" "https://checkout.stripe.com" "https://pay.google.com")');
         header('Link: <https://eferz.com/.well-known/ard.json>; rel="ard"', false);
         if (is_ssl()) {
@@ -207,10 +211,10 @@ function eferz_get_route_seo() {
             'slug' => 'work',
         ),
         'clients' => array(
-            'title' => 'Global Clients & Verified Testimonials | EFerz',
-            'titleAr' => 'آراء العملاء العالميين وقصص النجاح | وكالة إيفرز',
-            'desc' => 'Headquartered in Fort Lauderdale USA with offices in Riyadh & Karachi, EFerz serves enterprise clients across AI, web & growth. Read client testimonials.',
-            'descAr' => 'مقرنا الرئيسي في أمريكا مع مكاتب في الرياض وكراتشي لخدمة العملاء في الذكاء الاصطناعي والويب والتسويق الرقمي. اقرأ شهادات العملاء.',
+            'title' => 'Global Clients & Project Outcomes | EFerz',
+            'titleAr' => 'عملاؤنا العالميون ونتائج المشاريع | وكالة إيفرز',
+            'desc' => 'Headquartered in Fort Lauderdale USA with offices in Riyadh & Karachi, EFerz delivers enterprise AI, web & e-commerce platforms for 17 global brands.',
+            'descAr' => 'مقرنا الرئيسي في أمريكا مع مكاتب في الرياض وكراتشي لتطوير حلول الذكاء الاصطناعي والويب والتسويق الرقمي لعلامات تجارية عالمية.',
             'keywords' => '',
             'slug' => 'clients',
         ),
@@ -281,16 +285,99 @@ function eferz_get_route_seo() {
     );
 
     $cfg = $routes[$route] ?? $routes['agency'];
+    $second_seg = strtolower(explode('/', $req_path)[1] ?? '');
+    $service_slug = '';
     $base_url = 'https://eferz.com/' . ($cfg['slug'] ? $cfg['slug'] . '/' : '');
+    $title = $is_ar ? $cfg['titleAr'] : $cfg['title'];
+    $desc  = $is_ar ? $cfg['descAr'] : $cfg['desc'];
+
+    $service_subpages = array(
+        'web-design-development' => array(
+            'title'   => 'Custom Web Design & Full-Stack Development Services | EFerz',
+            'titleAr' => 'تصميم وتطوير المواقع الإلكترونية المخصصة | إيفرز',
+            'desc'    => 'Custom React, Next.js, WordPress, and full-stack web application development built for sub-second speed, responsive UX, and enterprise scalability.',
+            'descAr'  => 'تصميم مواقع مخصصة وتطوير شامل باستخدام React وNext.js وووردبريس — سريعة، متجاوبة مع الجوال، ومبنية لتنمية أعمالك.',
+        ),
+        'digital-marketing' => array(
+            'title'   => 'Digital Marketing, Technical SEO & PPC Services | EFerz',
+            'titleAr' => 'التسويق الرقمي وتحسين محركات البحث SEO | إيفرز',
+            'desc'    => 'Data-driven technical SEO, Google Search Ads, Meta & TikTok performance marketing, and conversion rate optimization to scale measurable pipeline growth.',
+            'descAr'  => 'استراتيجيات تسويق رقمي مبنية على البيانات وتحسين محركات البحث SEO وإعلانات جوجل لزيادة الزيارات والمبيعات.',
+        ),
+        'e-commerce-solution' => array(
+            'title'   => 'E-Commerce, Shopify Plus & WooCommerce Development | EFerz',
+            'titleAr' => 'حلول التجارة الإلكترونية وتطوير شوبيفاي ووكومرس | إيفرز',
+            'desc'    => 'High-converting Shopify Plus and WooCommerce storefronts with Stripe, Apple Pay, Google Pay, ERP inventory sync, and checkout optimization.',
+            'descAr'  => 'متاجر إلكترونية متكاملة على شوبيفاي بلس ووكومرس مع بوابات دفع عالمية وتجربة شراء سريعة عالية التحويل.',
+        ),
+        'amazon-fba' => array(
+            'title'   => 'Amazon FBA Management, Listing SEO & PPC Scaling | EFerz',
+            'titleAr' => 'إدارة متاجر أمازون FBA وتحسين القوائم والإعلانات | إيفرز',
+            'desc'    => 'End-to-end Amazon FBA brand management: supplier sourcing, A+ Content, Seller Central operations, Buy Box strategy, and Sponsored Ads optimization.',
+            'descAr'  => 'إدارة شاملة لحسابات أمازون FBA — من توريد المنتجات وتجهيز المحتوى A+ إلى إدارة الإعلانات وزيادة المبيعات.',
+        ),
+        'social-accounts-management' => array(
+            'title'   => 'Social Media Account Management & Growth Strategy | EFerz',
+            'titleAr' => 'إدارة حسابات التواصل الاجتماعي ونمو العلامات التجارية | إيفرز',
+            'desc'    => 'Full-cycle content calendars, community management, short-form video reels, and social commerce growth across Instagram, LinkedIn, TikTok, and X.',
+            'descAr'  => 'إدارة احترافية متكاملة لمنصات التواصل الاجتماعي مع صناعة المحتوى وإدارة الجمهور وتعزيز حضور علامتك التجارية.',
+        ),
+        'content-writing' => array(
+            'title'   => 'SEO Content Writing & Technical Copywriting Services | EFerz',
+            'titleAr' => 'كتابة المحتوى الإبداعي والتسويقي المتوافق مع السيو | إيفرز',
+            'desc'    => 'Conversion-focused website copy, technical B2B documentation, long-form SEO playbooks, and bilingual product storytelling engineered for search intent.',
+            'descAr'  => 'كتابة محتوى المواقع والمقالات التقنية والتسويقية بأسلوب إبداعي متوافق مع معايير محركات البحث SEO.',
+        ),
+        'graphic-designing' => array(
+            'title'   => 'Graphic Design, UI/UX & Brand Packaging Visuals | EFerz',
+            'titleAr' => 'التصميم الجرافيكي وواجهات المستخدم وتصميم العبوات | إيفرز',
+            'desc'    => 'Custom visual systems, Figma product UI/UX, social campaign graphics, 3D product renders, and print-ready retail packaging designed for brand recall.',
+            'descAr'  => 'تصميم جرافيكي إبداعي يشمل الهوية البصرية، واجهات UI/UX، التغليف والعبوات والحملات الإعلانية.',
+        ),
+        'brand-development' => array(
+            'title'   => 'Brand Identity, Logo Design & Positioning Services | EFerz',
+            'titleAr' => 'تطوير الهوية التجارية وتصميم الشعارات | إيفرز',
+            'desc'    => 'Strategic brand architecture, custom logo systems, typography, brand guidelines, and market positioning built for multi-region customer trust.',
+            'descAr'  => 'بناء الهوية التجارية المتكاملة وتصميم الشعارات الاحترافية ودليل الهوية البصرية لتمييز علامتك في السوق.',
+        ),
+        'consulting-services' => array(
+            'title'   => 'IT Consulting, AI Workflows & Systems Architecture | EFerz',
+            'titleAr' => 'استشارات تقنية المعلومات وأتمتة الأعمال بالذكاء الاصطناعي | إيفرز',
+            'desc'    => 'Principal-led technical architecture audits, custom CRM/ERP scoping, AI agent integration, cloud migration, and digital transformation consulting.',
+            'descAr'  => 'استشارات تقنية متخصصة في هندسة الأنظمة، أتمتة سير العمل بالذكاء الاصطناعي، والتحول الرقمي للمؤسسات.',
+        ),
+        'cyber-security' => array(
+            'title'   => 'Cybersecurity, Zero-Trust Hardening & Audit Services | EFerz',
+            'titleAr' => 'خدمات الأمن السيبراني وحماية الأنظمة والتطبيقات | إيفرز',
+            'desc'    => 'Zero-Trust WordPress, API, and cloud security hardening, Cloudflare WAF rules, vulnerability assessments, and malware incident remediation.',
+            'descAr'  => 'حماية شاملة لتطبيقات الويب والمتاجر والبنية السحابية عبر قواعد Zero-Trust وجدران الحماية واختبارات الأمان.',
+        ),
+        'connect-isp' => array(
+            'title'   => 'EFerz Connect (ISP) | High-Speed Fiber & Wireless Internet',
+            'titleAr' => 'خدمات الإنترنت فائق السرعة والألياف الضوئية Connect ISP | إيفرز',
+            'desc'    => 'Business and residential high-speed Fiber and Fixed Wireless Internet solutions with low-latency mesh networking in Fort Lauderdale, Florida.',
+            'descAr'  => 'خدمات إنترنت الألياف الضوئية واللاسلكي الثابت بسرعة عالية وزمن استجابة منخفض للشركات والمنازل في فلوريدا.',
+        ),
+    );
+
+    if ($route === 'services' && $second_seg !== '' && isset($service_subpages[$second_seg])) {
+        $service_slug = $second_seg;
+        $scfg = $service_subpages[$second_seg];
+        $base_url = 'https://eferz.com/services/' . $service_slug . '/';
+        $title = $is_ar ? $scfg['titleAr'] : $scfg['title'];
+        $desc  = $is_ar ? $scfg['descAr'] : $scfg['desc'];
+    }
+
     $canonical = $is_ar ? ($base_url . '?lang=ar') : $base_url;
     return array(
-        'route'     => isset($routes[$route]) ? $route : 'agency',
-        'is_ar'     => $is_ar,
-        'title'     => $is_ar ? $cfg['titleAr'] : $cfg['title'],
-        'desc'      => $is_ar ? $cfg['descAr'] : $cfg['desc'],
-        'keywords'  => $cfg['keywords'],
-        'base_url'  => $base_url,
-        'canonical' => $canonical,
+        'route'        => isset($routes[$route]) ? $route : 'agency',
+        'service_slug' => $service_slug,
+        'is_ar'        => $is_ar,
+        'title'        => $title,
+        'desc'         => $desc,
+        'keywords'     => $cfg['keywords'],
+        'base_url'     => $base_url,
+        'canonical'    => $canonical,
     );
 }
 
@@ -485,15 +572,22 @@ add_filter('w3tc_lazyload_can_process', function($can_process) {
  * while preserving WooCommerce Blocks, Stripe checkout & jQuery dependencies.
  */
 add_filter('script_loader_tag', function($tag, $handle, $src) {
+    if (!empty($src) && strpos($src, 'cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js') !== false && strpos($tag, 'integrity=') === false) {
+        $tag = str_replace(' src=', ' integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" src=', $tag);
+    }
     if (is_admin() || eferz_is_spa_request() || empty($src)) {
+        return $tag;
+    }
+    if (function_exists('is_woocommerce') && (is_cart() || is_checkout() || is_account_page() || is_wc_endpoint_url())) {
         return $tag;
     }
     if (strpos($tag, ' defer') !== false || strpos($tag, ' async') !== false || strpos($tag, 'type="module"') !== false || strpos($tag, "type='module'") !== false) {
         return $tag;
     }
-    $exclude_prefixes = array('jquery', 'wc-', 'woocommerce', 'stripe', 'wp-', 'react', 'elementor', 'eferz-');
+    $handle_lc = strtolower((string) $handle);
+    $exclude_prefixes = array('jquery', 'wc-', 'wc_', 'woocommerce', 'wcpay', 'stripe', 'wp-', 'react', 'moment', 'lodash', 'elementor', 'eferz-');
     foreach ($exclude_prefixes as $prefix) {
-        if (strpos($handle, $prefix) === 0 || strpos($src, 'js.stripe.com') !== false) {
+        if (strpos($handle_lc, $prefix) === 0 || strpos($src, 'js.stripe.com') !== false || strpos($src, 'woocommerce-payments') !== false) {
             return $tag;
         }
     }
@@ -1407,7 +1501,7 @@ add_action('template_redirect', function() {
         exit;
     }
     if (in_array($req_path, $legacy_service_slugs, true)) {
-        wp_redirect('https://eferz.com/services/', 301);
+        wp_redirect('https://eferz.com/services/' . $req_path . '/', 301);
         exit;
     }
 
@@ -1461,7 +1555,7 @@ add_filter('wpseo_exclude_from_sitemap_by_post_ids', function($excluded_ids) {
         }
     }
     if (function_exists('wc_get_page_id')) {
-        foreach (array('cart', 'checkout', 'myaccount') as $wc_key) {
+        foreach (array('shop', 'cart', 'checkout', 'myaccount') as $wc_key) {
             $pid = (int) wc_get_page_id($wc_key);
             if ($pid > 0) {
                 $excluded_ids[] = $pid;
@@ -1504,18 +1598,29 @@ add_filter('robots_txt', function($output, $public) {
  */
 function eferz_render_flagship_sitemap_xml() {
     $routes = array(
-        ''           => '1.0',
-        'services'   => '0.9',
-        'work'       => '0.9',
-        'clients'    => '0.8',
-        'team'       => '0.8',
-        'about'      => '0.8',
-        'blog'       => '0.8',
-        'contact'    => '0.9',
-        'lets-build' => '0.8',
-        'privacy'    => '0.4',
-        'terms'      => '0.4',
-        'refund'     => '0.4',
+        ''                                     => '1.0',
+        'services'                             => '0.9',
+        'services/web-design-development'      => '0.8',
+        'services/digital-marketing'           => '0.8',
+        'services/e-commerce-solution'         => '0.8',
+        'services/amazon-fba'                  => '0.8',
+        'services/social-accounts-management'  => '0.7',
+        'services/content-writing'             => '0.7',
+        'services/graphic-designing'           => '0.7',
+        'services/brand-development'           => '0.7',
+        'services/consulting-services'         => '0.8',
+        'services/cyber-security'              => '0.8',
+        'services/connect-isp'                 => '0.6',
+        'work'                                 => '0.9',
+        'clients'                              => '0.8',
+        'team'                                 => '0.8',
+        'about'                                => '0.8',
+        'blog'                                 => '0.8',
+        'contact'                              => '0.9',
+        'lets-build'                           => '0.8',
+        'privacy'                              => '0.4',
+        'terms'                                => '0.4',
+        'refund'                               => '0.4',
     );
     $lastmod = gmdate('Y-m-d\TH:i:s+00:00');
     $og_img  = esc_url(get_template_directory_uri() . '/assets/og-eferz-v2.jpg');
@@ -1551,7 +1656,8 @@ add_filter('wpseo_sitemap_entry', function($url, $type, $object) {
     if ($type === 'post' && is_array($url) && !empty($url['loc'])) {
         $loc = untrailingslashit((string) $url['loc']);
         $home = untrailingslashit((string) home_url('/'));
-        if ($loc === $home) {
+        $blog = untrailingslashit((string) home_url('/blog'));
+        if ($loc === $home || $loc === $blog) {
             return false;
         }
     }
@@ -2561,15 +2667,43 @@ add_filter('wpseo_schema_article', function($data) {
     return $data;
 }, 20);
 
-add_action('wp_enqueue_scripts', function() {
+add_filter('rest_pre_dispatch', function($result, $server, $request) {
+    if (is_user_logged_in()) {
+        return $result;
+    }
+    $route = (is_object($request) && method_exists($request, 'get_route')) ? (string) $request->get_route() : '';
+    $blocked_patterns = array('/elementor/v1/mcp', '/mcp-proxy', '-mcp', '/fluent-crm/', '/site-mailer/', '/wordfence/');
+    foreach ($blocked_patterns as $pat) {
+        if ($route !== '' && stripos($route, $pat) !== false) {
+            return new WP_Error('rest_forbidden', 'Authentication required.', array('status' => 401));
+        }
+    }
+    return $result;
+}, 0, 3);
+
+function eferz_dequeue_blog_bloat_scripts() {
     if (is_admin() || is_user_logged_in()) {
         return;
     }
-    if (is_singular('post')) {
-        foreach (array('wc-order-attribution', 'sourcebuster-js', 'wc-jquery-blockui', 'woocommerce', 'wc-add-to-cart') as $handle) {
+    if (is_singular('post') && (!function_exists('is_woocommerce') || !is_woocommerce())) {
+        $handles = array(
+            'wc-order-attribution',
+            'sourcebuster-js',
+            'jquery-blockui',
+            'wc-jquery-blockui',
+            'woocommerce',
+            'wc-add-to-cart',
+            'WCPAY_ASSETS',
+            'woocommerce-analytics',
+            'woocommerce-analytics-client',
+            'wp-consent-api-integration',
+        );
+        foreach ($handles as $handle) {
             wp_dequeue_script($handle);
         }
     }
-}, 9999);
-
+}
+add_action('wp_enqueue_scripts', 'eferz_dequeue_blog_bloat_scripts', 99999);
+add_action('wp_print_scripts', 'eferz_dequeue_blog_bloat_scripts', 1);
+add_action('wp_print_footer_scripts', 'eferz_dequeue_blog_bloat_scripts', 1);
 

@@ -4,7 +4,7 @@
  * Exact 100% React Application from AI Studio Build
  *
  * @package EFerz
- * @version 1.6.11
+ * @version 1.6.12
  */
 $eferz_seo = function_exists('eferz_get_route_seo') ? eferz_get_route_seo() : array('route' => 'agency', 'service_slug' => '', 'title' => 'EFerz Digital Agency | AI, 3D WebGL, SEO & Software', 'desc' => 'Global AI automation, 3D WebGL websites, Shopify Plus, Amazon FBA, technical SEO & cloud cybersecurity by EFerz (USA, KSA, PAK). Start your project.', 'base_url' => 'https://eferz.com/', 'canonical' => 'https://eferz.com/', 'is_ar' => false);
 $eferz_og_image = get_template_directory_uri() . '/assets/og-eferz-v2.jpg';
@@ -149,7 +149,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
         $latest_css = basename($css_glob[0]);
         $css_url = $theme_assets_uri . '/' . $latest_css . '?v=' . filemtime($css_glob[0]);
       } else {
-        $css_url = $theme_assets_uri . '/index-2HbYwzZu.css';
+        $css_url = $theme_assets_uri . '/index-BwwiekPw.css';
       }
 
       // Dynamically locate latest built JS bundle (exclude .js.map)
@@ -161,7 +161,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
         $latest_js = basename($js_glob[0]);
         $js_url = $theme_assets_uri . '/' . $latest_js . '?v=' . filemtime($js_glob[0]);
       } else {
-        $js_url = $theme_assets_uri . '/index-CPonsMAP.js';
+        $js_url = $theme_assets_uri . '/index-B9Rus4hu.js';
       }
 
       // Modulepreload vendor chunk if present

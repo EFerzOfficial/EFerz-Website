@@ -42,9 +42,14 @@ html, body {
   overscroll-behavior-y: none;
 }
 
+.eferz-scroll-y {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
 .eferz-intro-wrap {
   justify-content: flex-start;
-  padding-top: 5.5rem;
+  padding-top: 5.25rem;
 }
 @media (min-width: 48rem) {
   .eferz-intro-wrap {
@@ -52,12 +57,50 @@ html, body {
     padding-top: 2rem;
   }
 }
-
+@media (max-width: 767px) {
+  .eferz-intro-wrap, .eferz-subpage-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    padding-inline-start: 1rem !important;
+    padding-inline-end: 1rem !important;
+    padding-bottom: 7.5rem !important;
+    max-width: 100vw;
+    overflow-x: hidden !important;
+  }
+  .eferz-intro-wrap > .my-auto, .eferz-subpage-scroll > .my-auto {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .eferz-intro-wrap::after, .eferz-subpage-scroll::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1.5rem;
+    flex-shrink: 0;
+  }
+  .eferz-intro-wrap h1, .eferz-subpage-scroll h1, .eferz-subpage-scroll h2 {
+    overflow-wrap: break-word;
+  }
+  .eferz-team-card-frame {
+    height: 310px !important;
+    max-height: 46dvh !important;
+  }
+  .hpanel {
+    touch-action: pan-y;
+  }
+}
 @media (max-width: 639px) {
   .hpanel__pad {
-    max-height: calc(100dvh - 175px);
-    padding-left: 1rem !important;
-    padding-right: 3.5rem !important;
-    padding-bottom: 5.5rem !important;
+    max-height: calc(100dvh - 82px);
+    padding-top: 1.25rem !important;
+    padding-inline-start: 1rem !important;
+    padding-inline-end: 1rem !important;
+    padding-bottom: 6.25rem !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    max-width: 100vw;
+    overflow-x: hidden !important;
   }
 }
