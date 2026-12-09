@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.13
+ * @version 1.6.14
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.13');
+define('EFERZ_THEME_VERSION', '1.6.14');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -97,7 +97,7 @@ function eferz_optimize_final_response_headers() {
         foreach ($cookies as $cookie_val) {
             header('Set-Cookie: ' . $cookie_val, false);
         }
-        header('Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=86400', true);
+        header('Cache-Control: public, max-age=0, s-maxage=60, must-revalidate', true);
         @header_remove('Pragma');
         @header_remove('Expires');
     }
@@ -111,7 +111,7 @@ add_action('template_redirect', function() {
 
 add_filter('wp_headers', function($headers) {
     if (is_array($headers) && eferz_is_cacheable_public_request()) {
-        $headers['Cache-Control'] = 'public, max-age=300, s-maxage=86400, stale-while-revalidate=86400';
+        $headers['Cache-Control'] = 'public, max-age=0, s-maxage=60, must-revalidate';
         unset($headers['Pragma'], $headers['Expires']);
     }
     return $headers;
@@ -2402,8 +2402,14 @@ function eferz_flush_site_caches() {
     if (function_exists('w3tc_pgcache_flush')) {
         w3tc_pgcache_flush();
     }
+    if (function_exists('wp_cache_clear_cache')) {
+        wp_cache_clear_cache();
+    }
     if (function_exists('wp_cache_flush')) {
         wp_cache_flush();
+    }
+    if (function_exists('do_action')) {
+        do_action('litespeed_purge_all');
     }
 }
 
