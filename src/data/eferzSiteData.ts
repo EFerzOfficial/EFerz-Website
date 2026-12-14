@@ -89,8 +89,8 @@ export const EFERZ_CONTACT_DETAILS = {
     {
       id: 'youtube',
       label: 'YouTube',
-      handle: '@EFerzOfficial',
-      url: 'https://www.youtube.com/@EFerzOfficial',
+      handle: '@EFerz-Official',
+      url: 'https://www.youtube.com/@EFerz-Official',
     },
   ] as EFerzSocialLink[],
   offices: [
