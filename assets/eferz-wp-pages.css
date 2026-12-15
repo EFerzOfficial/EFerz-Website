@@ -1594,3 +1594,113 @@ body:not(.eferz-flagship-active) input[type="radio"] {
   font-size: 0.74rem;
   color: var(--ef-text-dim);
 }
+
+/* ==========================================================================
+   EFerz Blog Readability, Breadcrumbs & Lead Audit CTA Enhancements (v1.6.16)
+   ========================================================================== */
+.eferz-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--ef-font-mono, "JetBrains Mono", monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ef-text-dim, rgba(255, 255, 255, 0.56));
+  margin-bottom: 1.15rem;
+}
+.eferz-breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+.eferz-breadcrumb a:hover {
+  color: #f87171;
+}
+.eferz-article-meta-cat {
+  color: #f87171;
+  font-weight: 700;
+}
+.eferz-article-hero {
+  margin-bottom: 1.85rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #06080f;
+}
+.eferz-article-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.eferz-entry-content {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 72ch;
+}
+.eferz-entry-content h2 {
+  margin: 2.2rem 0 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+.eferz-entry-content p {
+  margin-bottom: 1.2rem;
+}
+.eferz-audit-cta-box {
+  margin-top: 2.25rem;
+  padding: 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(236, 57, 53, 0.42);
+  background: linear-gradient(145deg, rgba(208, 33, 40, 0.16), rgba(11, 14, 22, 0.96));
+}
+.eferz-audit-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+.eferz-audit-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 0.7rem;
+  background: #d02128;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none !important;
+}
+.eferz-audit-btn-primary:hover {
+  background: #ec3935;
+}
+.eferz-audit-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-decoration: none !important;
+}
+.eferz-archive-thumb {
+  display: block;
+  margin-bottom: 0.85rem;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  aspect-ratio: 1200 / 630;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.eferz-archive-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

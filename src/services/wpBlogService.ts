@@ -1,4 +1,4 @@
-import { EFerzBlogPost } from '../data/eferzSiteData';
+import { EFerzBlogPost, EFerzBlogSection } from '../data/eferzSiteData';
 import { MorphShape } from '../data/morphShapes';
 
 export interface WordPressRawPost {
@@ -39,68 +39,118 @@ export interface WordPressRawPost {
   };
 }
 
-// Helper to strip HTML tags from string
-function stripHtml(html: string): string {
+// Helper to strip HTML tags and decode ALL HTML entities (including &#038;, &#8217;, &hellip;)
+export function stripHtml(html: string): string {
   if (!html) return '';
-  return html
-    .replace(/<[^>]*>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&#8217;/g, "'")
+  const noTags = html.replace(/<[^>]*>/g, ' ');
+  if (typeof DOMParser !== 'undefined') {
+    try {
+      const parsed = new DOMParser().parseFromString(noTags, 'text/html');
+      const text = parsed.body?.textContent || '';
+      if (text) return text.replace(/\s+/g, ' ').trim();
+    } catch {
+      // fall back to regex decoder
+    }
+  }
+  return noTags
+    .replace(/&#0*38;|&amp;/g, '&')
+    .replace(/&#8217;|&#0*39;/g, "'")
     .replace(/&#8216;/g, "'")
-    .replace(/&#8220;/g, '"')
-    .replace(/&#8221;/g, '"')
+    .replace(/&#8220;|&#8221;|&quot;/g, '"')
     .replace(/&#8211;/g, '–')
     .replace(/&#8212;/g, '—')
-    .replace(/&quot;/g, '"')
+    .replace(/&hellip;/g, '…')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
-// Helper to parse HTML content into readable sections for the EFerz reader drawer
-function parseHtmlIntoSections(html: string): { heading: string; paragraphs: string[]; bullets?: string[] }[] {
+// Helper to parse WordPress HTML content into readable sections, inline images, and FAQ entries
+export function parseHtmlIntoSections(html: string): EFerzBlogSection[] {
   if (!html) return [];
 
-  const sections: { heading: string; paragraphs: string[]; bullets?: string[] }[] = [];
-  
-  // Create temporary container
+  const sections: EFerzBlogSection[] = [];
   const doc = new DOMParser().parseFromString(html, 'text/html');
+
+  // Capture leading intro paragraphs before the first heading if substantial
+  const bodyChildren = Array.from(doc.body.children);
+  const introParas: string[] = [];
+  for (const el of bodyChildren) {
+    if (['H2', 'H3', 'H4'].includes(el.tagName)) break;
+    if (el.tagName === 'P') {
+      const t = el.textContent?.replace(/\s+/g, ' ').trim();
+      if (t && t.length > 20) introParas.push(t);
+    }
+  }
+  if (introParas.length > 0) {
+    sections.push({
+      heading: 'Overview',
+      paragraphs: introParas,
+    });
+  }
+
   const headings = doc.querySelectorAll('h2, h3, h4');
+  let insideFaq = false;
 
   if (headings.length > 0) {
     headings.forEach((h) => {
-      const headingText = h.textContent?.trim() || '';
+      const headingText = h.textContent?.replace(/\s+/g, ' ').trim() || '';
+      if (!headingText) return;
+
+      const lowerHeading = headingText.toLowerCase();
+      if (
+        h.tagName === 'H2' &&
+        (lowerHeading.includes('frequently asked') || lowerHeading === 'faq' || lowerHeading === 'faqs')
+      ) {
+        insideFaq = true;
+      } else if (h.tagName === 'H2') {
+        insideFaq = false;
+      }
+
       const paragraphs: string[] = [];
       const bullets: string[] = [];
+      let image: { src: string; alt: string } | undefined;
 
       let next = h.nextElementSibling;
       while (next && !['H2', 'H3', 'H4'].includes(next.tagName)) {
         if (next.tagName === 'P') {
-          const pText = next.textContent?.trim();
+          const pText = next.textContent?.replace(/\s+/g, ' ').trim();
           if (pText) paragraphs.push(pText);
         } else if (next.tagName === 'UL' || next.tagName === 'OL') {
           next.querySelectorAll('li').forEach((li) => {
-            const liText = li.textContent?.trim();
+            const liText = li.textContent?.replace(/\s+/g, ' ').trim();
             if (liText) bullets.push(liText);
           });
+        } else if (next.tagName === 'FIGURE' || next.tagName === 'IMG') {
+          const imgEl = next.tagName === 'IMG' ? next : next.querySelector('img');
+          const src = imgEl?.getAttribute('src') || '';
+          if (src) {
+            image = {
+              src,
+              alt: imgEl?.getAttribute('alt') || headingText,
+            };
+          }
         }
         next = next.nextElementSibling;
       }
 
-      if (headingText && (paragraphs.length > 0 || bullets.length > 0)) {
+      if (paragraphs.length > 0 || bullets.length > 0 || image) {
         sections.push({
           heading: headingText,
-          paragraphs: paragraphs.length > 0 ? paragraphs : [''],
+          paragraphs,
           bullets: bullets.length > 0 ? bullets : undefined,
+          image,
+          isFaq: insideFaq && h.tagName === 'H3',
         });
       }
     });
   }
 
-  // Fallback if no explicit H2/H3 were found
   if (sections.length === 0) {
     const allP = doc.querySelectorAll('p');
     const paras: string[] = [];
     allP.forEach((p) => {
-      const text = p.textContent?.trim();
+      const text = p.textContent?.replace(/\s+/g, ' ').trim();
       if (text && text.length > 15) paras.push(text);
     });
 
@@ -213,6 +263,7 @@ export async function fetchLiveWordPressPosts(): Promise<EFerzBlogPost[]> {
       return {
         id: `wp-${p.id}`,
         slug: p.slug,
+        url: p.link,
         title: cleanTitle,
         category,
         readTime,

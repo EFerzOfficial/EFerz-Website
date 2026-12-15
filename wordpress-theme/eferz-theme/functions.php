@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.15
+ * @version 1.6.16
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.15');
+define('EFERZ_THEME_VERSION', '1.6.16');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -880,6 +880,121 @@ function eferz_seo_schema_jsonld() {
     echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . '</script>' . "\n";
 }
 add_action('wp_head', 'eferz_seo_schema_jsonld');
+
+/**
+ * 2b. Single WordPress Article Rich Results JSON-LD (BreadcrumbList + BlogPosting + Dynamic FAQPage)
+ */
+function eferz_wp_article_rich_schema() {
+    if (is_admin() || eferz_is_spa_request() || !is_singular('post')) {
+        return;
+    }
+    global $post;
+    if (!$post || !($post instanceof WP_Post)) {
+        return;
+    }
+
+    $permalink = get_permalink($post->ID);
+    $title     = wp_strip_all_tags(get_the_title($post->ID));
+    $excerpt   = has_excerpt($post->ID)
+        ? wp_strip_all_tags(get_the_excerpt($post->ID))
+        : wp_trim_words(wp_strip_all_tags((string) $post->post_content), 28, '...');
+    $thumb_url = get_the_post_thumbnail_url($post->ID, 'full');
+    if (!$thumb_url) {
+        $thumb_url = get_template_directory_uri() . '/assets/og-eferz-v2.jpg';
+    }
+
+    $categories  = get_the_category($post->ID);
+    $primary_cat = !empty($categories) ? $categories[0] : null;
+    $author_name = get_the_author_meta('display_name', $post->post_author);
+    if (!$author_name) {
+        $author_name = 'EFerz Engineering Team';
+    }
+
+    $breadcrumb_items = array(
+        array('@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://eferz.com/'),
+        array('@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => 'https://eferz.com/blog/'),
+    );
+    $next_pos = 3;
+    if ($primary_cat) {
+        $breadcrumb_items[] = array(
+            '@type'    => 'ListItem',
+            'position' => $next_pos++,
+            'name'     => html_entity_decode($primary_cat->name, ENT_QUOTES, 'UTF-8'),
+            'item'     => get_category_link($primary_cat->term_id),
+        );
+    }
+    $breadcrumb_items[] = array(
+        '@type'    => 'ListItem',
+        'position' => $next_pos,
+        'name'     => html_entity_decode($title, ENT_QUOTES, 'UTF-8'),
+        'item'     => $permalink,
+    );
+
+    $graph = array(
+        array(
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => $breadcrumb_items,
+        ),
+        array(
+            '@type'            => 'BlogPosting',
+            '@id'              => $permalink . '#article',
+            'mainEntityOfPage' => array('@type' => 'WebPage', '@id' => $permalink),
+            'headline'         => html_entity_decode($title, ENT_QUOTES, 'UTF-8'),
+            'description'      => html_entity_decode($excerpt, ENT_QUOTES, 'UTF-8'),
+            'image'            => array($thumb_url),
+            'datePublished'    => get_the_date('c', $post->ID),
+            'dateModified'     => get_the_modified_date('c', $post->ID),
+            'author'           => array('@type' => 'Person', 'name' => $author_name),
+            'publisher'        => array(
+                '@type' => 'Organization',
+                'name'  => 'EFerz',
+                'url'   => 'https://eferz.com/',
+                'logo'  => array(
+                    '@type' => 'ImageObject',
+                    'url'   => get_template_directory_uri() . '/assets/eferz-logo.png',
+                ),
+            ),
+            'articleSection'   => $primary_cat ? $primary_cat->name : 'Technology & Engineering',
+            'inLanguage'       => 'en-US',
+        ),
+    );
+
+    // Extract dynamic FAQ items from <h3>Question?</h3> followed by <p>Answer</p> in post_content
+    $content = (string) $post->post_content;
+    if (preg_match('/Frequently Asked|FAQ/i', $content)) {
+        $faq_section = preg_split('/<h2[^>]*>\s*(?:Frequently Asked[^<]*|FAQ[s]?)\s*<\/h2>/i', $content, 2);
+        $faq_html = isset($faq_section[1]) ? $faq_section[1] : $content;
+        if (preg_match_all('/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/is', $faq_html, $matches, PREG_SET_ORDER)) {
+            $faq_entities = array();
+            foreach ($matches as $m) {
+                $q_text = trim(wp_strip_all_tags($m[1]));
+                $a_text = trim(wp_strip_all_tags($m[2]));
+                if ($q_text !== '' && $a_text !== '') {
+                    $faq_entities[] = array(
+                        '@type'          => 'Question',
+                        'name'           => html_entity_decode($q_text, ENT_QUOTES, 'UTF-8'),
+                        'acceptedAnswer' => array(
+                            '@type' => 'Answer',
+                            'text'  => html_entity_decode($a_text, ENT_QUOTES, 'UTF-8'),
+                        ),
+                    );
+                }
+            }
+            if (!empty($faq_entities)) {
+                $graph[] = array(
+                    '@type'      => 'FAQPage',
+                    'mainEntity' => $faq_entities,
+                );
+            }
+        }
+    }
+
+    echo '<script type="application/ld+json">' . wp_json_encode(array(
+        '@context' => 'https://schema.org',
+        '@graph'   => $graph,
+    ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+}
+add_action('wp_head', 'eferz_wp_article_rich_schema', 25);
 
 /**
  * 3. Contact Form REST API Endpoint (/wp-json/eferz/v1/contact)

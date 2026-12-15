@@ -14,9 +14,21 @@ export interface EFerzOfficeContact {
   email: string;
 }
 
+export interface EFerzBlogSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  image?: {
+    src: string;
+    alt: string;
+  };
+  isFaq?: boolean;
+}
+
 export interface EFerzBlogPost {
   id: string;
   slug: string;
+  url?: string;
   title: string;
   category: string;
   readTime: string;
@@ -28,11 +40,7 @@ export interface EFerzBlogPost {
   accentColor: string;
   particleShape: MorphShape;
   tags: string[];
-  sections: {
-    heading: string;
-    paragraphs: string[];
-    bullets?: string[];
-  }[];
+  sections: EFerzBlogSection[];
 }
 
 export interface EFerzPolicySection {

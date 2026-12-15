@@ -161,14 +161,328 @@ html, body {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
     touch-action: pan-y;
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-    box-sizing: border-box !important;
-  }
-  .hpanel__pad > * {
     max-width: 100% !important;
     min-width: 0 !important;
     flex-shrink: 0 !important;
     box-sizing: border-box !important;
   }
 }
+
+/* ==========================================================================
+   EFerz Editorial Blog Journal & Reader Styles (v1.6.16)
+   ========================================================================== */
+.eferz-blog-banner-aspect {
+  aspect-ratio: 1200 / 630;
+}
+.eferz-blog-video-aspect {
+  aspect-ratio: 16 / 9;
+}
+.eferz-text-balance {
+  text-wrap: balance;
+}
+.eferz-blog-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+.eferz-blog-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.eferz-blog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.eferz-blog-tab {
+  position: relative;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  cursor: pointer;
+}
+.eferz-blog-tab:hover {
+  color: #ffffff;
+}
+.eferz-blog-tab.is-active {
+  color: #ffffff;
+  border-bottom-color: #ec3935;
+}
+.eferz-blog-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+}
+.eferz-blog-search-input {
+  width: 100%;
+  padding: 0.52rem 0.85rem 0.52rem 2.2rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(9, 12, 20, 0.78);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+.eferz-blog-search-input:focus {
+  border-color: rgba(236, 57, 53, 0.7);
+}
+.eferz-blog-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.eferz-blog-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 1023px) {
+  .eferz-blog-spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+.eferz-blog-hero-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #080b12;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+.eferz-blog-hero-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.eferz-blog-hero-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+.eferz-blog-hero-btn:hover img {
+  transform: scale(1.02);
+}
+.eferz-blog-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.68);
+}
+.eferz-blog-meta-cat {
+  color: #f87171;
+  font-weight: 700;
+}
+.eferz-blog-h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.eferz-blog-summary {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  max-width: 64ch;
+}
+.eferz-blog-outline-panel {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 12, 20, 0.8);
+  backdrop-filter: blur(16px);
+  padding: 1.35rem 1.4rem;
+}
+.eferz-blog-outline-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.eferz-blog-outline-row:last-child {
+  border-bottom: none;
+}
+.eferz-blog-outline-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.eferz-blog-audit-card {
+  margin-top: 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(236, 57, 53, 0.35);
+  background: linear-gradient(145deg, rgba(208, 33, 40, 0.14), rgba(9, 12, 20, 0.9));
+  padding: 1.25rem 1.35rem;
+}
+.eferz-blog-grid-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.75rem;
+}
+.eferz-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 1120px) {
+  .eferz-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .eferz-blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.eferz-blog-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 12, 20, 0.76);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  text-align: left;
+}
+.eferz-blog-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+.eferz-blog-card.is-selected {
+  border-color: rgba(236, 57, 53, 0.65);
+}
+.eferz-blog-card-thumb {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  background: #05070c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.eferz-blog-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.eferz-reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 6, 12, 0.92);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.eferz-reader-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ec3935, #f59e0b);
+  z-index: 95;
+  transition: width 0.08s linear;
+}
+.eferz-reader-container {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+@media (min-width: 768px) {
+  .eferz-reader-container {
+    padding: 2.75rem 2rem 5rem;
+  }
+}
+.eferz-reader-surface {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0a0d15;
+  padding: 1.5rem;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+}
+@media (min-width: 768px) {
+  .eferz-reader-surface {
+    padding: 2.5rem 2.75rem;
+  }
+}
+.eferz-reader-toc {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 2rem;
+}
+.eferz-reader-prose {
+  max-width: 68ch;
+  margin: 0 auto;
+}
+.eferz-reader-h2 {
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.28;
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.015em;
+}
+.eferz-reader-p {
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: #e2e8f0;
+  margin-bottom: 1rem;
+}
+.eferz-reader-ul {
+  list-style: none;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.eferz-reader-li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+.eferz-reader-li-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ec3935;
+  margin-top: 0.62rem;
+  flex-shrink: 0;
+}
+.eferz-reader-faq-item {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1.1rem 1.25rem;
+}
+

@@ -21,8 +21,11 @@ get_header();
             <?php endif; ?>
         </div>
         <div class="eferz-wc-actions">
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="eferz-wp-cta" style="display:inline-flex;">
-                <span>&larr; Agency Home</span>
+            <a href="<?php echo esc_url(home_url('/blog/')); ?>" class="eferz-wp-pill-btn">
+                <span>All Guides</span>
+            </a>
+            <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="eferz-wp-cta" style="display:inline-flex;">
+                <span>Free Audit &rarr;</span>
             </a>
         </div>
     </div>
@@ -32,18 +35,23 @@ get_header();
             <?php while (have_posts()) : the_post(); ?>
                 <article id="post-<?php the_ID(); ?>" <?php post_class('eferz-archive-card'); ?>>
                     <div>
+                        <?php if (has_post_thumbnail()) : ?>
+                            <a href="<?php the_permalink(); ?>" class="eferz-archive-thumb">
+                                <?php the_post_thumbnail('medium_large'); ?>
+                            </a>
+                        <?php endif; ?>
                         <div class="eferz-article-meta" style="margin-bottom: 0.45rem;">
                             <span><?php echo esc_html(get_the_date()); ?></span>
                         </div>
-                        <h2 style="margin: 0 0 0.6rem; font-size: 1.25rem; font-weight: 800;">
+                        <h2 style="margin: 0 0 0.6rem; font-size: 1.18rem; font-weight: 800; line-height: 1.3;">
                             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                         </h2>
-                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.72);">
+                        <div style="font-size: 0.9rem; line-height: 1.6; color: rgba(226,232,240,0.75);">
                             <?php the_excerpt(); ?>
                         </div>
                     </div>
                     <div>
-                        <a href="<?php the_permalink(); ?>" class="eferz-wp-pill-btn">Read More &rarr;</a>
+                        <a href="<?php the_permalink(); ?>" class="eferz-wp-pill-btn">Read Guide &rarr;</a>
                     </div>
                 </article>
             <?php endwhile; ?>

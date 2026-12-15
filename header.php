@@ -47,6 +47,7 @@
             <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
             <a href="<?php echo esc_url(home_url('/services')); ?>">Services</a>
             <a href="<?php echo esc_url(home_url('/work')); ?>">Work</a>
+            <a href="<?php echo esc_url(home_url('/blog')); ?>">Blog</a>
             <a href="<?php echo esc_url(home_url('/clients')); ?>">Clients</a>
             <a href="<?php echo esc_url(home_url('/team')); ?>">Team</a>
             <a href="<?php echo esc_url(home_url('/about')); ?>">About</a>
@@ -89,6 +90,7 @@
         <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
         <a href="<?php echo esc_url(home_url('/services')); ?>">Services</a>
         <a href="<?php echo esc_url(home_url('/work')); ?>">Selected Work</a>
+        <a href="<?php echo esc_url(home_url('/blog')); ?>">Journal &amp; Blog</a>
         <a href="<?php echo esc_url(home_url('/clients')); ?>">Clients</a>
         <a href="<?php echo esc_url(home_url('/team')); ?>">Leadership Team</a>
         <a href="<?php echo esc_url(home_url('/about')); ?>">About EFerz</a>
