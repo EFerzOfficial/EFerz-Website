@@ -4,7 +4,8 @@
 
 ## Core Services
 
-- [Enterprise Services Overview](https://eferz.com/services/): Full-stack web engineering, custom AI agents and LLM systems, interactive 3D WebGL websites, Shopify Plus, Amazon FBA management, technical SEO, PPC, mobile apps, and cloud cybersecurity.
+- [Enterprise Services Overview](https://eferz.com/services/): Full-stack web engineering, custom AI agents and LLM systems, interactive 3D WebGL websites, Shopify Plus, Amazon FBA management, technical SEO, PPC, mobile apps, cloud cybersecurity, and dedicated Virtual Assistants.
+- [Virtual Assistant Services (Medical Intake, Law Firms & Schools)](https://eferz.com/services/virtual-assistant/): 100% HIPAA-compliant medical & home health intake coordinators (via EFerz Home Health Care), law firm support, school admin, and executive virtual assistants with a 30-day trial.
 - [Interactive 3D Studio](https://eferz.com/lets-build/): Real-time WebGL product and brand configurator.
 - [Client Packages & Shop](https://eferz.com/shop/): Ready-to-launch web, Shopify, and digital startup packages.
 

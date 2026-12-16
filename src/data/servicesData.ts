@@ -1583,4 +1583,135 @@ export const OFFICIAL_EFERZ_SERVICES: OfficialEFerzService[] = [
       },
     ],
   },
+  {
+    id: 'virtual-assistant',
+    num: '12',
+    slug: 'virtual-assistant',
+    title: 'Virtual Assistant',
+    kicker: 'MEDICAL INTAKE (HIPAA) · LAW FIRMS · SCHOOLS · GLOBAL OPS',
+    tagline:
+      'Dedicated HIPAA-compliant Medical Intake Coordinators, Law Firm, School & Executive Virtual Assistants — starting with a 30-day evaluation trial.',
+    summary:
+      'Through EFerz Digital Agency and our specialized EFerz Home Health Care division (eferzhomehealthcare.com), we deploy trained remote Virtual Assistants across the USA, Canada, UK, and GCC. Services span end-to-end medical patient intake, EMR/EHR documentation, real-time insurance eligibility (Medicare, Medicaid, HMO, PPO), Availity prior authorizations, law firm case admin, school admissions coordination, and executive operations — with 100% HIPAA compliance and a 30-day trial period before a 1-year agreement.',
+    environmentName: 'Multi-Industry VA & HIPAA Healthcare Intake Command Hub',
+    officialUrl: 'https://eferz.com/services/virtual-assistant/',
+    accentColor: '#10b981',
+    secondaryColor: '#ec3935',
+    particleShape: 'headphones',
+    particleScheme: 'emerald',
+    threeGeometry: 'consulting-compass',
+    storyImages: {
+      hero: '/services/cons_hero.jpg',
+      node: '/services/cons_node.jpg',
+      core: '/services/cons_core.jpg',
+      deploy: '/services/cons_deploy.jpg',
+      videoUrl: '/services/vid_ai.mp4',
+    },
+    storyCopy: {
+      orbitalHeadline: 'DEDICATED VIRTUAL ASSISTANTS',
+      orbitalSub:
+        'TRAINED REMOTE SPECIALISTS FOR HOME HEALTH CARE & MEDICAL CLINICS (EFERZ HOME HEALTH CARE), LAW FIRMS, SCHOOLS, AND GLOBAL OPERATIONS ACROSS USA, CANADA & WORLDWIDE.',
+      primaryNodeTitle: 'MEDICAL INTAKE & MULTI-VERTICAL VA DESK',
+      primaryNodeCode: '100% HIPAA · EMR/EHR · LAW FIRMS · SCHOOLS · 30-DAY TRIAL',
+      primaryNodeTelemetry: [
+        'MEDICAL INTAKE, EMR/EHR & INSURANCE VERIFICATION (MEDICARE/MEDICAID/HMO/PPO)',
+        'PRIOR AUTHORIZATION VIA AVAILITY & PORTALS + APPOINTMENT NO-SHOW REDUCTION',
+        'LAW FIRM CASE ADMIN, SCHOOL ENROLLMENT & EXECUTIVE BACK-OFFICE SUPPORT',
+        '30-DAY RISK-FREE TRIAL PERIOD BEFORE 1-YEAR AGREEMENT · USA, CANADA & GLOBAL',
+      ],
+      computeCoreTag: 'COMPLIANT REMOTE WORKFORCE',
+      computeCoreModel: '4 INDUSTRY VERTICALS',
+      computeCoreSpec: 'MEDICAL HEALTHCARE · LAW FIRMS · SCHOOLS & ACADEMIES · EXECUTIVE OPS',
+      intelligenceLayerTitle: 'INDUSTRY VERTICALS & VA SERVICES INCLUDED',
+      deploymentTitle: '30-DAY RISK-FREE TRIAL',
+      deploymentStatement:
+        'Evaluate your dedicated Virtual Assistant or Home Health Intake Coordinator on live workflows for 30 days—billing and 1-year service agreements begin only upon your satisfaction and sign-off.',
+    },
+    metrics: [
+      { value: '30-Day', label: 'Evaluation Trial Before Contract' },
+      { value: '100%', label: 'HIPAA-Compliant Medical Workflows' },
+      { value: '4 Sectors', label: 'Medical · Legal · Education · Ops' },
+    ],
+    techStack: [
+      'HIPAA Compliant Intake',
+      'EMR / EHR & Availity',
+      'Medicare & Medicaid Checks',
+      'Law Firm & Case Admin',
+      'School SIS & Admissions',
+      '30-Day Evaluation Trial',
+    ],
+    platformTools: [
+      { id: 'va-med', name: 'Medical & Home Health', category: 'EFerz Home Health Care Intake', badgeColor: '#10b981', glyph: 'RX', metric: '100% HIPAA' },
+      { id: 'va-ins', name: 'Insurance & Prior Auth', category: 'Availity · Medicare · HMO/PPO', badgeColor: '#06b6d4', glyph: 'PA', metric: 'Real-Time Checks' },
+      { id: 'va-law', name: 'Law Firms & Legal VA', category: 'Case Intake & Court Calendars', badgeColor: '#3b82f6', glyph: 'LAW', metric: 'Conflict-Screened' },
+      { id: 'va-edu', name: 'Schools & Education VA', category: 'Admissions, SIS & Parent Desk', badgeColor: '#f59e0b', glyph: 'EDU', metric: 'Multi-Campus Ready' },
+      { id: 'va-exec', name: 'Executive & Ops VA', category: 'Inbox, CRM, Billing & Support', badgeColor: '#a855f7', glyph: 'OPS', metric: 'USA · CA · Global' },
+      { id: 'va-trial', name: '30-Day Trial Onboarding', category: 'Zero-Risk Pilot Evaluation', badgeColor: '#ec3935', glyph: '30D', metric: 'Zero Upfront Fee' },
+    ],
+    criteriaChecklist: [
+      { label: '30-Day Performance Trial Before Formal 1-Year Service Contract & Billing', benchmark: 'Zero-Risk Onboarding Guarantee', status: 'GUARANTEED' },
+      { label: '100% HIPAA-Compliant Medical Intake, EMR/EHR Entry & Referral Privacy', benchmark: 'EFerz Home Health Care Standard', status: 'VERIFIED' },
+      { label: 'Multi-Industry Staffing: Healthcare, Law Firms, Schools & Executive Ops', benchmark: 'USA · Canada · UK · KSA Coverage', status: 'ACTIVE' },
+      { label: 'End-to-End Insurance Verification, Availity Prior Auth & No-Show Reduction', benchmark: 'HMO · PPO · Medicare · Medicaid', status: 'INCLUDED' },
+    ],
+    capabilities: [
+      {
+        id: 'va-1',
+        title: 'Medical & Home Health Care Intake Coordinators',
+        description:
+          'Dedicated intake specialists via EFerz Home Health Care (eferzhomehealthcare.com) handling patient phone calls, new patient onboarding, EMR/EHR data entry, and referral-to-admission coordination.',
+        iconKey: 'shield',
+        deliverableTag: '100% HIPAA · EMR/EHR',
+        cardImage: '/services/cons_hero.jpg',
+        bullets: [
+          'NEW PATIENT INTAKE, CALLS & EMR/EHR ENTRY',
+          'REFERRAL-TO-ADMISSION COORDINATION & NAVIGATOR',
+          'HOME HEALTH, CLINICS & THERAPY CENTERS',
+        ],
+      },
+      {
+        id: 'va-2',
+        title: 'Insurance Verification & Prior Authorization',
+        description:
+          'Real-time and batch eligibility verification across HMO, PPO, Medicare, and Medicaid plans alongside Availity/portal/fax Prior Authorizations, appeal tracking, and no-show reduction scheduling.',
+        iconKey: 'clock',
+        deliverableTag: 'Availity & Payer Ops',
+        cardImage: '/services/cons_node.jpg',
+        bullets: [
+          'HMO, PPO, MEDICARE & MEDICAID ELIGIBILITY',
+          'AVAILITY, PORTAL & FAX PA + DENIAL APPEALS',
+          'APPOINTMENT SCHEDULING & NO-SHOW REDUCTION',
+        ],
+      },
+      {
+        id: 'va-3',
+        title: 'Law Firm & School Administrative Assistants',
+        description:
+          'Specialized remote coordinators for law firms (client intake, conflict checks, discovery & court calendars) and schools/academies (admissions, SIS/LMS data, parent desk & faculty scheduling).',
+        iconKey: 'layers',
+        deliverableTag: 'Legal & Education VA',
+        cardImage: '/services/cons_core.jpg',
+        bullets: [
+          'LEGAL CLIENT INTAKE, DOCKETS & COURT CALENDARS',
+          'SCHOOL ADMISSIONS, SIS/LMS & PARENT COMMUNICATION',
+          'ATTENDANCE, DISCOVERY & BILLING FOLLOW-UPS',
+        ],
+      },
+      {
+        id: 'va-4',
+        title: 'Executive Ops, CRM & 30-Day Trial Model',
+        description:
+          'Full back-office delegation for USA, Canada, UK, and GCC businesses—inbox & calendar triage, CRM pipeline updates, and invoice coordination backed by a 30-day evaluation trial before a 1-year agreement.',
+        iconKey: 'globe',
+        deliverableTag: '30-Day Pilot Program',
+        cardImage: '/services/cons_deploy.jpg',
+        bullets: [
+          'INBOX, CALENDAR, CRM HYGIENE & VENDOR OPS',
+          'USA, CANADA, UK & GCC TIMEZONE ALIGNMENT',
+          '30-DAY TRIAL EVALUATION BEFORE 1-YEAR CONTRACT',
+        ],
+      },
+    ],
+  },
 ];
+

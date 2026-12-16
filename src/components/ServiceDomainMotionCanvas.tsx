@@ -726,6 +726,72 @@ export function ServiceDomainMotionCanvas({
         }
 
         // ----------------------------------------------------------
+        // 12. VIRTUAL ASSISTANT: Medical Intake (HIPAA), Law Firms, Schools & Executive Ops
+        // ----------------------------------------------------------
+        case 'virtual-assistant': {
+          for (let r = 1; r <= 3; r++) {
+            ctx.strokeStyle = `${accent}33`;
+            ctx.lineWidth = 1.2 * scale;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 56 * scale, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          const sectors = [
+            { x: -145, y: -70, label: 'MEDICAL INTAKE' },
+            { x: 145, y: -70, label: 'LAW FIRMS' },
+            { x: -145, y: 70, label: 'SCHOOL ADMIN' },
+            { x: 145, y: 70, label: 'EXECUTIVE OPS' },
+          ];
+
+          sectors.forEach((sec, idx) => {
+            const sx = sec.x * scale;
+            const sy = sec.y * scale + Math.sin(t * 1.8 + idx) * 6 * scale;
+            ctx.strokeStyle = `${idx % 2 === 0 ? accent : secondary}66`;
+            ctx.lineWidth = 1.8 * scale;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+
+            const prog = (t * 0.45 + idx * 0.25) % 1;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(sx * prog, sy * prog, 3.2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(6, 18, 22, 0.92)';
+            ctx.strokeStyle = idx % 2 === 0 ? accent : secondary;
+            ctx.lineWidth = 1.6 * scale;
+            ctx.beginPath();
+            ctx.roundRect(sx - 56 * scale, sy - 14 * scale, 112 * scale, 28 * scale, 7 * scale);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${Math.max(8, Math.round(8.5 * scale))}px monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(sec.label, sx, sy);
+          });
+
+          ctx.fillStyle = 'rgba(6, 24, 20, 0.95)';
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 2.2 * scale;
+          ctx.beginPath();
+          ctx.roundRect(-64 * scale, -22 * scale, 128 * scale, 44 * scale, 10 * scale);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `bold ${Math.max(9, Math.round(10 * scale))}px monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('HIPAA · 30D TRIAL', 0, 0);
+          break;
+        }
+
+        // ----------------------------------------------------------
         // 11. CONNECT (ISP): 940 Mbps Optical Fiber Light Streams & Whole-Home Wi-Fi 6 Waves
         // ----------------------------------------------------------
         case 'connect-isp':

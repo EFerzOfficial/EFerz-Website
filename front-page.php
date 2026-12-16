@@ -4,7 +4,7 @@
  * Exact 100% React Application from AI Studio Build
  *
  * @package EFerz
- * @version 1.6.16
+ * @version 1.6.17
  */
 $eferz_seo = function_exists('eferz_get_route_seo') ? eferz_get_route_seo() : array('route' => 'agency', 'service_slug' => '', 'title' => 'EFerz Digital Agency | AI, 3D WebGL, SEO & Software', 'desc' => 'Global AI automation, 3D WebGL websites, Shopify Plus, Amazon FBA, technical SEO & cloud cybersecurity by EFerz (USA, KSA, PAK). Start your project.', 'base_url' => 'https://eferz.com/', 'canonical' => 'https://eferz.com/', 'is_ar' => false);
 $eferz_og_image = get_template_directory_uri() . '/assets/og-eferz-v2.jpg';
@@ -161,7 +161,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
         $latest_js = basename($js_glob[0]);
         $js_url = $theme_assets_uri . '/' . $latest_js . '?v=' . filemtime($js_glob[0]);
       } else {
-        $js_url = $theme_assets_uri . '/index-BEmzP35H.js';
+        $js_url = $theme_assets_uri . '/index-CTC-flUw.js';
       }
 
       // Modulepreload vendor chunk if present
@@ -536,6 +536,13 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
                 'faq_q' => 'Where is EFerz Connect ISP available?',
                 'faq_a' => 'EFerz Connect serves select commercial and residential zones in Fort Lauderdale and Broward County, Florida.',
               ),
+              'virtual-assistant' => array(
+                'h2' => 'Dedicated Virtual Assistants — Medical Intake (HIPAA), Law Firms, Schools & Global Ops',
+                'intro' => 'Through EFerz Digital Agency and our EFerz Home Health Care division (eferzhomehealthcare.com), we provide HIPAA-compliant Medical & Home Health Intake Coordinators (EMR/EHR, insurance eligibility, Availity prior authorizations, appointment scheduling) alongside trained remote Virtual Assistants for law firms, schools, and executive operations across the USA, Canada, UK, and GCC — starting with a 30-day risk-free evaluation trial before a 1-year agreement.',
+                'items' => array('Medical & Home Health Care Intake Coordinators (100% HIPAA, EMR/EHR & Referrals)', 'Insurance Verification (HMO/PPO/Medicare/Medicaid), Availity Prior Auth & No-Show Reduction', 'Law Firm Legal Support (Client Intake, Case Files, Discovery & Court Calendars)', 'Schools & Academies Admin (Admissions, SIS/LMS Data, Parent Communication & 30-Day Trial)'),
+                'faq_q' => 'How does the 30-day Virtual Assistant trial work?',
+                'faq_a' => 'Every engagement starts with a 30-day performance trial period so clinics, home health agencies, law firms, schools, and businesses can evaluate our dedicated Virtual Assistant on live workflows before signing a formal 1-year agreement and starting billing.',
+              ),
             );
             $cur_svc = ($eferz_svc_slug !== '' && isset($eferz_svc_details[$eferz_svc_slug])) ? $eferz_svc_details[$eferz_svc_slug] : null;
             ?>
@@ -555,7 +562,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
               </section>
             <?php else : ?>
               <section class="eferz-ssr-card">
-                <h2><?php echo $eferz_is_ar ? 'قدرات إيفرز الرقمية والهندسية' : 'Enterprise Digital & Engineering Capabilities'; ?></h2>
+                <h2><?php echo $eferz_is_ar ? 'قدرات إيفرز الرقمية والهندسية' : 'Enterprise Digital &amp; Engineering Capabilities'; ?></h2>
                 <ul>
                   <li><a href="https://eferz.com/services/web-design-development/">Web Design &amp; Full-Stack Development</a> (React, Next.js, WordPress &amp; 3D WebGL)</li>
                   <li><a href="https://eferz.com/services/digital-marketing/">Digital Marketing, Technical SEO &amp; Paid Ads</a></li>
@@ -568,6 +575,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
                   <li><a href="https://eferz.com/services/consulting-services/">IT Consulting, Custom CRM/ERP &amp; AI Automation</a></li>
                   <li><a href="https://eferz.com/services/cyber-security/">Cybersecurity &amp; Zero-Trust Cloud Hardening</a></li>
                   <li><a href="https://eferz.com/services/connect-isp/">EFerz Connect (ISP) — Fiber &amp; Wireless Internet</a></li>
+                  <li><a href="https://eferz.com/services/virtual-assistant/">Virtual Assistant Services</a> — Medical &amp; Home Health Intake (HIPAA), Law Firms, Schools &amp; Global Ops (30-Day Trial)</li>
                 </ul>
                 <p><a href="https://eferz.com/work/">Explore Case Studies &rarr;</a> | <a href="https://eferz.com/contact/">Request a Custom Project Proposal &rarr;</a></p>
               </section>

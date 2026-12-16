@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.16
+ * @version 1.6.17
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.16');
+define('EFERZ_THEME_VERSION', '1.6.17');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -357,6 +357,12 @@ function eferz_get_route_seo() {
             'titleAr' => 'خدمات الإنترنت فائق السرعة والألياف الضوئية Connect ISP | إيفرز',
             'desc'    => 'Business and residential high-speed Fiber and Fixed Wireless Internet solutions with low-latency mesh networking in Fort Lauderdale, Florida.',
             'descAr'  => 'خدمات إنترنت الألياف الضوئية واللاسلكي الثابت بسرعة عالية وزمن استجابة منخفض للشركات والمنازل في فلوريدا.',
+        ),
+        'virtual-assistant' => array(
+            'title'   => 'Virtual Assistant Services | Medical Intake (HIPAA), Law Firms & Schools | EFerz',
+            'titleAr' => 'خدمات المساعد الافتراضي ومنسقو الرعاية الطبية والقانونية والمدارس | إيفرز',
+            'desc'    => 'Dedicated HIPAA-compliant Medical & Home Health Intake Coordinators (EMR/EHR, insurance verification, Availity prior auth), Law Firm, School & Business Virtual Assistants across USA, Canada & globally — starting with a 30-day evaluation trial.',
+            'descAr'  => 'مساعدون افتراضيون وموظفو استقبال وتنسيق طبي متوافقون مع HIPAA، بالإضافة لدعم مكاتب المحاماة والمدارس وإدارة الأعمال مع فترة تجربة 30 يوماً قبل العقد.',
         ),
     );
 
@@ -1485,7 +1491,8 @@ add_action('template_redirect', function() {
         echo "# EFerz Digital Agency\n\n";
         echo "> EFerz (https://eferz.com/) is a global AI automation, 3D WebGL web engineering, Shopify Plus, Amazon FBA, technical SEO, UI/UX product design, and Zero Trust cloud cybersecurity agency founded on October 10, 2020, with offices in Fort Lauderdale (USA), Riyadh (Saudi Arabia), and Karachi (Pakistan).\n\n";
         echo "## Core Services\n\n";
-        echo "- [Enterprise Services Overview](https://eferz.com/services/): Full-stack web engineering, custom AI agents and LLM systems, interactive 3D WebGL websites, Shopify Plus, Amazon FBA management, technical SEO, PPC, mobile apps, and cloud cybersecurity.\n";
+        echo "- [Enterprise Services Overview](https://eferz.com/services/): Full-stack web engineering, custom AI agents and LLM systems, interactive 3D WebGL websites, Shopify Plus, Amazon FBA management, technical SEO, PPC, mobile apps, cloud cybersecurity, and dedicated Virtual Assistants.\n";
+        echo "- [Virtual Assistant Services (Medical Intake, Law Firms & Schools)](https://eferz.com/services/virtual-assistant/): 100% HIPAA-compliant medical & home health intake coordinators (via EFerz Home Health Care), law firm support, school admin, and executive virtual assistants with a 30-day trial.\n";
         echo "- [Interactive 3D Studio](https://eferz.com/lets-build/): Real-time WebGL product and brand configurator.\n";
         echo "- [Client Packages & Shop](https://eferz.com/shop/): Ready-to-launch web, Shopify, and digital startup packages.\n\n";
         echo "## Company & Portfolio\n\n";
@@ -1610,6 +1617,7 @@ add_action('template_redirect', function() {
         'brand-development',
         'consulting-services',
         'cyber-security',
+        'virtual-assistant',
     );
     if ($req_path === 'portfolio') {
         wp_redirect('https://eferz.com/work/', 301);
@@ -1726,6 +1734,7 @@ function eferz_render_flagship_sitemap_xml() {
         'services/consulting-services'         => '0.8',
         'services/cyber-security'              => '0.8',
         'services/connect-isp'                 => '0.6',
+        'services/virtual-assistant'           => '0.9',
         'work'                                 => '0.9',
         'clients'                              => '0.8',
         'team'                                 => '0.8',
