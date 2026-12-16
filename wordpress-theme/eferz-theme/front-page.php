@@ -149,7 +149,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
         $latest_css = basename($css_glob[0]);
         $css_url = $theme_assets_uri . '/' . $latest_css . '?v=' . filemtime($css_glob[0]);
       } else {
-        $css_url = $theme_assets_uri . '/index-Dm-QbmEI.css';
+        $css_url = $theme_assets_uri . '/index-DHedaID2.css';
       }
 
       // Dynamically locate latest built JS bundle (exclude .js.map)
@@ -161,7 +161,7 @@ $eferz_base_url = $eferz_seo['base_url'] ?? 'https://eferz.com/';
         $latest_js = basename($js_glob[0]);
         $js_url = $theme_assets_uri . '/' . $latest_js . '?v=' . filemtime($js_glob[0]);
       } else {
-        $js_url = $theme_assets_uri . '/index-B2f1qVeE.js';
+        $js_url = $theme_assets_uri . '/index-D9v39g4z.js';
       }
 
       // Modulepreload vendor chunk if present
