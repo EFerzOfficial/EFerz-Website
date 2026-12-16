@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.17
+ * @version 1.6.18
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.17');
+define('EFERZ_THEME_VERSION', '1.6.18');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -372,6 +372,18 @@ function eferz_get_route_seo() {
         $base_url = 'https://eferz.com/services/' . $service_slug . '/';
         $title = $is_ar ? $scfg['titleAr'] : $scfg['title'];
         $desc  = $is_ar ? $scfg['descAr'] : $scfg['desc'];
+    } elseif ($route === 'services' && $second_seg === 'virtualassistant') {
+        $service_slug = 'virtual-assistant';
+        $scfg = $service_subpages['virtual-assistant'];
+        $base_url = 'https://eferz.com/services/virtual-assistant/';
+        $title = $is_ar ? $scfg['titleAr'] : $scfg['title'];
+        $desc  = $is_ar ? $scfg['descAr'] : $scfg['desc'];
+    } elseif (in_array($route, array('work', 'team', 'clients'), true) && $second_seg !== '') {
+        $clean_sub = sanitize_title($second_seg);
+        if ($clean_sub !== '') {
+            $service_slug = $clean_sub;
+            $base_url = 'https://eferz.com/' . $route . '/' . $clean_sub . '/';
+        }
     }
 
     $canonical = $is_ar ? ($base_url . '?lang=ar') : $base_url;
@@ -1621,6 +1633,15 @@ add_action('template_redirect', function() {
     );
     if ($req_path === 'portfolio') {
         wp_redirect('https://eferz.com/work/', 301);
+        exit;
+    }
+    if (strpos($req_path, 'portfolio/') === 0) {
+        $pf_sub = trim(substr($req_path, strlen('portfolio/')), '/');
+        wp_redirect('https://eferz.com/work/' . ($pf_sub !== '' ? $pf_sub . '/' : ''), 301);
+        exit;
+    }
+    if ($req_path === 'services/virtualassistant' || $req_path === 'services/virtual-assistants' || $req_path === 'virtualassistant') {
+        wp_redirect('https://eferz.com/services/virtual-assistant/', 301);
         exit;
     }
     if (in_array($req_path, $legacy_service_slugs, true)) {
