@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.18
+ * @version 1.6.19
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.18');
+define('EFERZ_THEME_VERSION', '1.6.19');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -359,10 +359,10 @@ function eferz_get_route_seo() {
             'descAr'  => 'خدمات إنترنت الألياف الضوئية واللاسلكي الثابت بسرعة عالية وزمن استجابة منخفض للشركات والمنازل في فلوريدا.',
         ),
         'virtual-assistant' => array(
-            'title'   => 'Virtual Assistant Services | Medical Intake (HIPAA), Law Firms & Schools | EFerz',
-            'titleAr' => 'خدمات المساعد الافتراضي ومنسقو الرعاية الطبية والقانونية والمدارس | إيفرز',
-            'desc'    => 'Dedicated HIPAA-compliant Medical & Home Health Intake Coordinators (EMR/EHR, insurance verification, Availity prior auth), Law Firm, School & Business Virtual Assistants across USA, Canada & globally — starting with a 30-day evaluation trial.',
-            'descAr'  => 'مساعدون افتراضيون وموظفو استقبال وتنسيق طبي متوافقون مع HIPAA، بالإضافة لدعم مكاتب المحاماة والمدارس وإدارة الأعمال مع فترة تجربة 30 يوماً قبل العقد.',
+            'title'   => 'Virtual Assistant Services | Medical Intake (HIPAA), Schools & Global Ops | EFerz',
+            'titleAr' => 'خدمات المساعد الافتراضي ومنسقو الرعاية الطبية والمدارس والأعمال | إيفرز',
+            'desc'    => 'Dedicated HIPAA-compliant Medical & Home Health Intake Coordinators (EMR/EHR, insurance verification, Availity prior auth, scheduling), School Admin & Executive Virtual Assistants across USA, Canada & globally — starting with a 30-day evaluation trial.',
+            'descAr'  => 'مساعدون افتراضيون وموظفو استقبال وتنسيق طبي متوافقون مع HIPAA، بالإضافة لدعم المدارس وإدارة الأعمال مع فترة تجربة 30 يوماً قبل العقد.',
         ),
     );
 
@@ -1504,7 +1504,7 @@ add_action('template_redirect', function() {
         echo "> EFerz (https://eferz.com/) is a global AI automation, 3D WebGL web engineering, Shopify Plus, Amazon FBA, technical SEO, UI/UX product design, and Zero Trust cloud cybersecurity agency founded on October 10, 2020, with offices in Fort Lauderdale (USA), Riyadh (Saudi Arabia), and Karachi (Pakistan).\n\n";
         echo "## Core Services\n\n";
         echo "- [Enterprise Services Overview](https://eferz.com/services/): Full-stack web engineering, custom AI agents and LLM systems, interactive 3D WebGL websites, Shopify Plus, Amazon FBA management, technical SEO, PPC, mobile apps, cloud cybersecurity, and dedicated Virtual Assistants.\n";
-        echo "- [Virtual Assistant Services (Medical Intake, Law Firms & Schools)](https://eferz.com/services/virtual-assistant/): 100% HIPAA-compliant medical & home health intake coordinators (via EFerz Home Health Care), law firm support, school admin, and executive virtual assistants with a 30-day trial.\n";
+        echo "- [Virtual Assistant Services (Medical Intake, Schools & Business Ops)](https://eferz.com/services/virtual-assistant/): 100% HIPAA-compliant medical & home health intake coordinators (via EFerz Home Health Care), school admin, and executive virtual assistants with a 30-day trial.\n";
         echo "- [Interactive 3D Studio](https://eferz.com/lets-build/): Real-time WebGL product and brand configurator.\n";
         echo "- [Client Packages & Shop](https://eferz.com/shop/): Ready-to-launch web, Shopify, and digital startup packages.\n\n";
         echo "## Company & Portfolio\n\n";

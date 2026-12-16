@@ -726,7 +726,7 @@ export function ServiceDomainMotionCanvas({
         }
 
         // ----------------------------------------------------------
-        // 12. VIRTUAL ASSISTANT: Medical Intake (HIPAA), Law Firms, Schools & Executive Ops
+        // 12. VIRTUAL ASSISTANT: Medical Intake (HIPAA), Insurance & PA, Schools & Executive Ops
         // ----------------------------------------------------------
         case 'virtual-assistant': {
           for (let r = 1; r <= 3; r++) {
@@ -739,7 +739,7 @@ export function ServiceDomainMotionCanvas({
 
           const sectors = [
             { x: -145, y: -70, label: 'MEDICAL INTAKE' },
-            { x: 145, y: -70, label: 'LAW FIRMS' },
+            { x: 145, y: -70, label: 'INSURANCE & PA' },
             { x: -145, y: 70, label: 'SCHOOL ADMIN' },
             { x: 145, y: 70, label: 'EXECUTIVE OPS' },
           ];
