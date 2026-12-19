@@ -3,7 +3,7 @@
  * EFerz Digital Studio - Theme Functions and Definitions
  *
  * @package EFerz
- * @version 1.6.19
+ * @version 1.6.20
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
  * GitHub Automatic Theme Update Support Header
  * Used by 'GitHub Theme Updater' & 'WP Pusher'
  */
-define('EFERZ_THEME_VERSION', '1.6.19');
+define('EFERZ_THEME_VERSION', '1.6.20');
 
 /**
  * 1. HTTP Security & Trust Headers (Compatible with Wordfence, WooPayments Stripe/Apple Pay & Security Scanners)
@@ -205,15 +205,15 @@ function eferz_get_route_seo() {
         'work' => array(
             'title' => 'Case Studies: 3D Web, AI & E-Commerce Portfolio | EFerz',
             'titleAr' => 'معرض الأعمال: مواقع 3D ومتاجر وذكاء اصطناعي | إيفرز',
-            'desc' => 'Explore 17 verified EFerz case studies across desktop, tablet & mobile — 3D WebGL apps, Shopify Plus stores, SaaS & AI automation. View live results.',
-            'descAr' => 'تصفح 17 مشروعاً موثقاً من إيفرز على الكمبيوتر والتابلت والجوال — تطبيقات ثلاثية الأبعاد، متاجر شوبيفاي ومنصات ذكاء اصطناعي. شاهد النتائج.',
+            'desc' => 'Explore 18 verified EFerz case studies across desktop, tablet & mobile — 3D WebGL apps, Shopify Plus stores, SaaS & AI automation. View live results.',
+            'descAr' => 'تصفح 18 مشروعاً موثقاً من إيفرز على الكمبيوتر والتابلت والجوال — تطبيقات ثلاثية الأبعاد، متاجر شوبيفاي ومنصات ذكاء اصطناعي. شاهد النتائج.',
             'keywords' => '',
             'slug' => 'work',
         ),
         'clients' => array(
             'title' => 'Global Clients & Project Outcomes | EFerz',
             'titleAr' => 'عملاؤنا العالميون ونتائج المشاريع | وكالة إيفرز',
-            'desc' => 'Headquartered in Fort Lauderdale USA with offices in Riyadh & Karachi, EFerz delivers enterprise AI, web & e-commerce platforms for 17 global brands.',
+            'desc' => 'Headquartered in Fort Lauderdale USA with offices in Riyadh & Karachi, EFerz delivers enterprise AI, web & e-commerce platforms for 18 global brands.',
             'descAr' => 'مقرنا الرئيسي في أمريكا مع مكاتب في الرياض وكراتشي لتطوير حلول الذكاء الاصطناعي والويب والتسويق الرقمي لعلامات تجارية عالمية.',
             'keywords' => '',
             'slug' => 'clients',
@@ -1508,7 +1508,7 @@ add_action('template_redirect', function() {
         echo "- [Interactive 3D Studio](https://eferz.com/lets-build/): Real-time WebGL product and brand configurator.\n";
         echo "- [Client Packages & Shop](https://eferz.com/shop/): Ready-to-launch web, Shopify, and digital startup packages.\n\n";
         echo "## Company & Portfolio\n\n";
-        echo "- [Selected Work & Case Studies](https://eferz.com/work/): 17 verified web, 3D interactive, e-commerce, and AI case studies.\n";
+        echo "- [Selected Work & Case Studies](https://eferz.com/work/): 18 verified web, 3D interactive, e-commerce, and AI case studies.\n";
         echo "- [Verified Client Reviews](https://eferz.com/clients/): Client testimonials and global enterprise retention stories.\n";
         echo "- [About EFerz](https://eferz.com/about/): Company story since October 10, 2020, global footprint, and engineering standards.\n";
         echo "- [Leadership & Architects](https://eferz.com/team/): Executive leadership and principal software architects.\n";
